@@ -83,8 +83,10 @@ private:
      * RoughDielectric. */
     Vec3 toLocal(const Vec3 &v) const { return Vec3(dot(v, t), dot(v, b), dot(v, n)); }
     Vec3 toWorld(const Vec3 &v) const { return t * v.x + b * v.y + n * v.z; }
+    bool aboveSurface(const Vec3 &v) const { return dot(n, v) > 0 && dot(ng, v) > 0; }
 
     Vec3 t, b, n, ng;  /* the local frame (your orthonormal basis about N, z along N) and the geometric normal */
+    Vec3 diffuse;
     bool frosted;      /* a transmissive material with roughness above 0: the given RoughDielectric's, whole */
     RoughDielectric rough;
     bool nonDelta;

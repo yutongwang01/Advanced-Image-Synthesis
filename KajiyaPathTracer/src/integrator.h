@@ -78,6 +78,7 @@ using ShadingFn = Vec3 (*)(const World &world, const Ray &ray, int depth, Worker
 /* The integrators. */
 Vec3 whittedRadiance(const World &world, const Ray &ray, int depth, Worker &worker); /* whitted.cpp */
 Vec3 cookRadiance(const World &world, const Ray &ray, int depth, Worker &worker);    /* cook.cpp */
+Vec3 kajiyaRadiance(const World &world, const Ray &ray, int depth, Worker &worker); /* kajiya.cpp */
 
 /* The shading function of an integrator's name ("whitted", "cook"), or
  * nullptr for a name this renderer has none of. rt.cpp. */

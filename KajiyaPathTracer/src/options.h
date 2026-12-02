@@ -18,7 +18,7 @@
  * --integrator accepts (this homework's and earlier), and the scene tables
  * gauchoRT all and the tiers include (scenes/1_Whitted/ to scenes/<integrator>/);
  * gauchoRT <name> renders any scene the build has. */
-#define RT_HOMEWORK 3
+#define RT_HOMEWORK 4
 
 struct Options {
     std::string integrator = RT_HOMEWORK >= 4 ? "kajiya" : RT_HOMEWORK == 3 ? "cook" : "whitted";

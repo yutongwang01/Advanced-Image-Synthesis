@@ -227,8 +227,7 @@ RtVoid rtEnvironment(const char *file, RtFloat scale, RtFloat rotateY)
 /* The camera in the world: eye, look-at, up and the full vertical field of
  * view in degrees (Viewing Geometry handout); the CTM does not apply. Stored
  * here; rtWorldEnd builds the camera's frame from it (Workflow, step 5).
- * ([HW3, extra credit]: inside a motion block the call keys the camera at the block's
- * time, ctmMotionTime(); store that too. A renderer with motion blur
+ * A renderer with motion blur
  * reads it; nothing does until then.) */
 RtVoid rtCamera(RtPoint eye, RtPoint lookat, RtVector up, RtFloat fovy)
 {
@@ -1465,6 +1464,8 @@ ShadingFn integratorFor(const std::string &name)
         return whittedRadiance;
     if (name == "cook")
         return cookRadiance;
+    if (name == "kajiya")
+        return kajiyaRadiance;
     return nullptr;
 }
 
@@ -1590,9 +1591,9 @@ RtVoid rtWorldEnd(void)
     /* One pixel: its camera ray through the center, and what the image
      * shows there (a debug image by --aov, or the radiance). traceBegin and
      * traceEnd around it, so --trace logs the one pixel it names. */
-    /* Whether this run's pixels take spp samples: cook's beauty image. whitted
+    /* Whether this run's pixels take spp samples: cook and kajiya beauty images. whitted
      * and the --aov images take one ray through each pixel's center. */
-    const bool sampledPixels = options.aov.empty() && radiance == cookRadiance;
+    const bool sampledPixels = options.aov.empty() && (radiance == cookRadiance || radiance == kajiyaRadiance);
 
     /* Returns whether the pixel was finished. Under --time-limit it is not
      * when the time ran out inside it: the sample in progress is dropped
@@ -1671,13 +1672,13 @@ RtVoid rtWorldEnd(void)
                 aovShadowColor(unblocked, (int)state.scene.lights.size(), rgb.data() + index);
             }
         } else if (sampledPixels) {
-            /* cook's beauty image (Suggested Workflow, step 3): spp samples,
+            /* Sampled beauty images: spp samples,
              * each a ray through a jittered point of the pixel, averaged in
              * linear radiance (the box filter; the tone map comes later, in
              * writeImage). Every sample draws its dimensions in the fixed
              * order of the Samplers handout, Section 3: the film sample, then
              * the lens sample, drawn even for a pinhole (dimensions 2 and 3,
-             * which the thin lens of step 7 reads), then cook's own at each hit. */
+             * which the thin lens of step 7 reads), then the integrator's dimensions at each hit. */
             Vec3 sum(0.0f);
             for (int s = 0; s < spp && finished; ++s) {
                 worker.sampler->startPixelSample(x, y, s);

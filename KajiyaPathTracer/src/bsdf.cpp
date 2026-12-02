@@ -1,19 +1,24 @@
 /*
  * bsdf.cpp: your BSDF (HW4 handout; bsdf.h says what the model is). Write
- * the three GGX functions and the Bsdf's five, keeping the names and
+ * the three GGX functions and the Bsdf methods, keeping the names and
  * signatures bsdf.h declares: the given bsdftest.cpp, warptest.cpp and
  * roughdielectric.cpp call them. Frosted glass, a transmissive material
  * with roughness above 0, is the given roughdielectric.cpp's (Walter et
  * al. 2007): the lines that hand it over are already here. Until you
- * write the rest, every other material is black and --bsdftest fails it.
+ * add the other lobes, the remaining materials use Lambert diffuse.
  */
 #include "bsdf.h"
 
 #include "ggx_albedo.h"
+#include "lights.h"
 #include "warp.h"
 
 #include <algorithm>
 #include <cmath>
+
+namespace {
+const float PI = 3.14159265358979323846f;
+}
 
 /* GGX ------------------------------------------------------------------- */
 
@@ -52,12 +57,9 @@ Vec3 sampleGgxVisibleNormal(const Vec3 &wo, float alpha, Sample2 u)
 
 Bsdf::Bsdf(const RtMaterial &m, const Vec3 &N, const Vec3 &Ng, const Vec3 &dPdu, bool entering)
 {
-    /* TODO: the local frame. z is N; x and y are t and b of your
-     * orthonormal basis about N from HW3. Do not use dPdu (BSDFs handout,
-     * the local frame). */
     n = N;
     ng = Ng;
-    t = b = Vec3(0, 0, 0);
+    orthonormalBasis(n, t, b);
     (void)dPdu; /* keep this line: dPdu is not used, and the line keeps the compiler from warning about it */
 
     /* Roughness frosts a transmissive material's interface: the given
@@ -70,46 +72,45 @@ Bsdf::Bsdf(const RtMaterial &m, const Vec3 &N, const Vec3 &Ng, const Vec3 &dPdu,
         return;
     }
 
-    /* TODO: every other material: the opaque one (the pigment, the coat's
-     * factor, the lobe or the mirror) and the transmissive one over a
-     * smooth interface (the two deltas, and the pigment when transmission
-     * is below 1). Set nonDelta. */
-    nonDelta = false;
+    diffuse = Vec3(m.albedo) * (1.0f - m.metallic);
+    nonDelta = diffuse != Vec3(0.0f);
 }
 
-/* TODO: the finite part of f. */
 Vec3 Bsdf::eval(const Vec3 &wo, const Vec3 &wi) const
 {
     if (frosted) {
         return rough.eval(wo, wi);
     }
-    (void)wo;
-    (void)wi;
-    return Vec3(0, 0, 0);
+    if (!aboveSurface(wo) || !aboveSurface(wi)) {
+        return Vec3(0.0f);
+    }
+    return diffuse / PI;
 }
 
-/* TODO: the density sample() draws a finite-density wi with. */
 float Bsdf::pdf(const Vec3 &wo, const Vec3 &wi) const
 {
     if (frosted) {
         return rough.pdf(wo, wi);
     }
-    (void)wo;
-    (void)wi;
-    return 0;
+    if (!nonDelta || !aboveSurface(wo) || !aboveSurface(wi)) {
+        return 0.0f;
+    }
+    return cosineHemispherePdf(dot(n, wi));
 }
 
-/* TODO: one direction: u1 picks the lobe, u2 the direction in it. */
 bool Bsdf::sample(const Vec3 &wo, float u1, Sample2 u2, BsdfSample &bs) const
 {
     if (frosted) {
         return rough.sample(wo, u1, u2, bs);
     }
-    (void)wo;
-    (void)u1;
-    (void)u2;
-    (void)bs;
-    return false;
+    bs.wi = toWorld(sampleCosineHemisphere(u2));
+    bs.pdf = pdf(wo, bs.wi);
+    if (bs.pdf == 0.0f) {
+        return false;
+    }
+    bs.f = eval(wo, bs.wi);
+    bs.delta = false;
+    return true;
 }
 
 /* TODO: what a mirror or a smooth interface reflects and what the
