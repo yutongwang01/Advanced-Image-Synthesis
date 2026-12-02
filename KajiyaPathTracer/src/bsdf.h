@@ -86,7 +86,21 @@ private:
     bool aboveSurface(const Vec3 &v) const { return dot(n, v) > 0 && dot(ng, v) > 0; }
 
     Vec3 t, b, n, ng;  /* the local frame (your orthonormal basis about N, z along N) and the geometric normal */
-    Vec3 diffuse;
+    Vec3 coatAlbedo(float mu) const;
+    float coatProbability(float mu) const;
+    double dielectricFresnel(double c, double &cosThetaT) const;
+    double computeInterfaceAverage() const;
+    void dielectricProbabilities(double F, double &pr, double &pt, double &pd) const;
+
+    bool smoothGlass = false;
+    float transmission = 0.0f;
+    double interfaceAverage = 0.0;
+    double etaI = 1.0, etaT = 1.0;
+    Vec3 bodyTint;
+
+    Vec3 diffuse, specular, coatAverage;
+    float roughness, alpha;
+    bool hasCoat, hasPigment, mirrorCoat;
     bool frosted;      /* a transmissive material with roughness above 0: the given RoughDielectric's, whole */
     RoughDielectric rough;
     bool nonDelta;
