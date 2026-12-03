@@ -58,6 +58,8 @@ struct World {
     int lightSamples = 1;         /* --light-samples N: cook's samples of every light (and the environment) per hit */
     float aoDistance = 0.0f;      /* rtAmbientOcclusion's distance: cook scales the ambient by one occlusion ray; 0: off */
     bool independentSampler = false;
+    std::string isStrategy = "mis";
+    std::string envSampling = "importance";
 };
 
 /* What one rendering thread owns (Suggested Workflow, step 2): its own
@@ -105,6 +107,8 @@ void fillShadeContext(const Scene &scene, const Ray &ray, const Hit &hit, RtShad
 /* What a ray that leaves the scene returns: the environment map's
  * radiance in its direction, or the background. */
 Vec3 environmentRadiance(const World &world, const Vec3 &dir);
+float environmentPdf(const World &world, const Vec3 &direction);
+bool sampleEnvironment(const World &world, Sample2 u, Vec3 &wi, float &pdf);
 
 /* Whether light j reaches P, in the handout's order: its range, the
  * geometric horizon, then the shadow ray. Fills the irradiance E, the

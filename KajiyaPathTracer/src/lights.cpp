@@ -79,6 +79,12 @@ const float kPi = 3.14159265358979323846f;
 
 // Area Lights 6.1: from outside, a direction uniform in the cone the
 // sphere subtends; 1 - cos(thetaMax) and the near side in double.
+double sphereConeWidth(double r2, double d2)
+{
+    const double a = r2 / d2;
+    return a / (1.0 + std::sqrt(1.0 - a));
+}
+
 bool sampleSphereOutside(
     const Scene &scene,
     const Light &light,
@@ -98,7 +104,7 @@ bool sampleSphereOutside(
     const double d = std::sqrt(d2);
     const Vec3 w((float)(cx / d), (float)(cy / d), (float)(cz / d));
 
-    const double oneMinusCosMax = (r2 / d2) / (1 + std::sqrt(1 - r2 / d2));
+    const double oneMinusCosMax = sphereConeWidth(r2, d2);
     const double a = u.u * oneMinusCosMax;
     const float sinTheta = (float)std::sqrt(a * (2 - a)), phi = 2 * kPi * u.v;
     const Vec3 local(sinTheta * std::cos(phi), sinTheta * std::sin(phi), (float)(1 - a));
@@ -380,6 +386,24 @@ bool sampleLight(
 
     return true;
 
+}
+
+float lightPdf(const Light &light, const Vec3 &P, const Vec3 &wi, const Hit &hit)
+{
+    if (light.type != LightType::Emissive || hit.drawCall != light.drawCall)
+        return 0.0f;
+    if (light.sphereEmitter) {
+        const double dx = double(light.position.x) - P.x;
+        const double dy = double(light.position.y) - P.y;
+        const double dz = double(light.position.z) - P.z;
+        const double d2 = dx * dx + dy * dy + dz * dz;
+        const double r2 = double(light.sphereRadius) * light.sphereRadius;
+        if (r2 == 0.0 || d2 <= r2) return 0.0f;
+        return static_cast<float>(1.0 / (2.0 * kPi * sphereConeWidth(r2, d2)));
+    }
+    const float cosine = std::fabs(dot(hit.Ng, wi));
+    if (!light.meshEmitter || light.totalArea <= 0.0f || cosine == 0.0f) return 0.0f;
+    return lengthSquared(hit.P - P) / (light.totalArea * cosine);
 }
 
 float lightCosAngularRadius(const Light &light, const Vec3 &P)

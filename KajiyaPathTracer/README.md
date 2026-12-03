@@ -1,178 +1,168 @@
-# ECE/CS 285 — HW3
+# ECE/CS 285 — HW4
 
-This C++ project extends the HW2 **Whitted ray tracer** into the HW3 **Cook distributed ray tracer**. Both integrators remain available in one executable, `gauchoRT`, through `--integrator whitted|cook`. The renderer follows the course RenderMan-like interface and renders the provided scenes.
+This C++ project extends the HW3 **Cook distributed ray tracer** into the HW4 **Kajiya path tracer**. The original Whitted and Cook integrators remain selectable in the same executable, `gauchoRT`. Kajiya traces multi-bounce light transport using BSDF sampling, next-event estimation and multiple importance sampling (MIS).
 
 ## Platform and dependencies
 
-- **Tested platform:** macOS on Apple Silicon, AppleClang, CMake 4.3.4.
-- **Build:** CMake 3.16+ and a C++17 compiler.
-- **Study tools:** Python 3 with NumPy, Pillow and Matplotlib; SciPy for chi-square p-values when available.
-- **Video / montage generation:** FFmpeg.
+- **Tested platform:** macOS on Apple Silicon, using 10 renderer worker threads.
+- **Build:** CMake and a C++17 compiler (AppleClang).
+- **Python tools:** Python 3 with NumPy, Pillow and Matplotlib; SciPy for chi-square p-values when available.
+- **Video generation:** FFmpeg.
 
-Run all commands from the project root (`DistributedRayTracer/`), alongside `scenes/`, `models/`, `textures/` and `renders/`.
+Run the commands below from the project root (`KajiyaPathTracer/`), alongside `src/`, `scenes/`, `models/`, `textures/` and `renders/`. The course assets and reference images must be available locally for rendering and comparison.
 
 ## Build
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release -j4
+cmake --build build -j$(sysctl -n hw.ncpu)
 ```
 
-The executable is normally `./build/gauchoRT` on macOS. The provided `CMakeLists.txt` builds `.cpp` files under `src/` automatically.
-
-HW3 upgrades the same HW2 project rather than replacing the HW2 renderer. With `RT_HOMEWORK` set to `3` in `src/options.h`, **Cook is the default**. Select Whitted explicitly to reproduce HW2 behavior.
+The executable is `./build/gauchoRT`. With `RT_HOMEWORK` set to `4` in `src/options.h`, Kajiya is the default integrator. The earlier integrators can be selected explicitly using `--integrator whitted` or `--integrator cook`.
 
 ## Running scenes
 
 ```bash
 # HW2 (Whitted)
 ./build/gauchoRT Spheres --integrator whitted
-./build/gauchoRT Bunny --integrator whitted --bvh sah
 
 # HW3 (Cook)
-./build/gauchoRT QuadLight --integrator cook
-./build/gauchoRT SphereLight --integrator cook --pfm
-./build/gauchoRT Skylight --integrator cook
+./build/gauchoRT CornellBox --integrator cook
+./build/gauchoRT SphereLightInside --integrator cook --pfm
 
-# HW3 tiers: scenes with Cook references
+# HW4 (Kajiya)
+./build/gauchoRT CornellBox
+./build/gauchoRT Furnace
+./build/gauchoRT JunkShop --progress
+
+# HW4 scene tiers
 ./build/gauchoRT test
-./build/gauchoRT study
+./build/gauchoRT compare
 ./build/gauchoRT hero --progress
 ```
 
-The default render folders are `renders/1_Whitted/` and `renders/2_Cook/`, matching the corresponding reference hierarchy. The `test`, `study`, `hero`, `all` and `stills` selectors use the active integrator's scene selection rules.
+The default output directories are `renders/1_Whitted/`, `renders/2_Cook/` and `renders/3_Kajiya/`, respectively. The tier selectors use the active integrator's scene selection rules. A scene can also be rendered individually by name.
 
-Useful overrides:
+Useful options:
 
 | Option | Meaning |
 |---|---|
-| `--integrator whitted\|cook` | Choose the rendering method |
+| `--integrator whitted\|cook\|kajiya` | Select the integrator |
 | `--width W --height H` | Override image resolution |
-| `--spp N` | Pixel samples per pixel (Cook) |
-| `--sampler independent\|stratified\|halton` | Select the sampling sequence (Cook) |
-| `--seed S` | Choose sampler seed |
+| `--spp N` | Override samples per pixel |
+| `--sampler independent\|stratified\|halton` | Select the sampling sequence |
+| `--seed S` | Set the sampler seed |
 | `--lens R` | Override thin-lens aperture radius |
-| `--light-samples N` | Number of samples per area light and environment light at each shading point; delta lights (point, directional, and spot) are evaluated once |
-| `--threads N` | Number of renderer worker threads |
-| `--bvh sah\|midpoint`, `--no-accel` | Acceleration selection / brute-force traversal |
-| `--time-limit S --progress` | Limited render / progress reports |
-| `--out PATH --pfm` | Override output and optionally save linear PFM |
-| `--aov NAME`, `--trace X Y` | Debug output and ray tracing for one pixel |
+| `--max-depth N` | Override the maximum path depth |
+| `--ISstrategy mis\|light\|bsdf` | Select Kajiya's importance sampling strategy (default: MIS) |
+| `--env-sampling importance\|uniform` | Select Kajiya's environment-light sampling strategy (default: importance) |
+| `--light-samples N` | Set Cook's number of samples per area or environment light |
+| `--threads N` | Set the number of worker threads |
+| `--bvh sah\|midpoint`, `--no-accel` | Select acceleration or brute-force traversal |
+| `--time-limit S`, `--progress` | Limit render time or print progress |
+| `--out PATH`, `--pfm` | Override output path or additionally save linear PFM data |
+| `--aov NAME`, `--trace X Y` | Generate debug output or trace a pixel |
+| `--bsdftest [N]` | Run BSDF validation (default: 400,000 samples per row) |
 
+## HW2 and HW3 — Existing renderer
 
-## HW2 — Whitted ray tracer
+The earlier renderer provides sphere and triangle intersection, Whitted reflection and refraction, surface and cutout shaders, texture mapping, BVH acceleration, and multi-threaded rendering. The Cook integrator adds stochastic camera and thin-lens sampling, independent/stratified/scrambled Halton samplers, area lights, environment importance sampling, glossy reflection, transmission and ambient occlusion.
 
-The HW2 renderer implements:
+## HW4 — Kajiya path tracer
 
-- Camera rays and sphere/triangle intersection.
-- Direct lighting, hard shadows, recursive mirror reflection and refraction.
-- Surface and cutout shaders, texture mapping and environment backgrounds.
-- BVH acceleration using midpoint splitting and 12-bin surface area heuristic (SAH), with a brute-force option for comparisons.
-- Multi-threaded rendering using 16×16 image tiles, deterministic results across thread counts, debugging AOVs and trace logs.
+- **BSDFs:** Lambertian diffuse, coated diffuse, GGX microfacet reflection, smooth mirror and dielectric scattering, and partially transmissive materials.
+- **GGX sampling:** GGX distribution and masking functions, with visible-normal sampling (VNDF).
+- **Rough transmission:** integration of the supplied `RoughDielectric` implementation for frosted glass using the BSDF frame and GGX functions.
+- **Path integration:** iterative multi-bounce paths, throughput updates, emission accumulation, maximum path depth and Russian roulette.
+- **Direct lighting:** one-light next-event estimation, including mesh and sphere emitters and delta lights, with shadow-ray visibility.
+- **MIS:** power-heuristic weighting of light and BSDF samples, with separate light-only and BSDF-only modes for comparison.
+- **Environment lighting:** environment-map importance sampling, uniform-sphere sampling and constant-background lighting.
+- **Normal mapping:** integration of the supplied `triangleTangents()` helper to populate the shader context at triangle hits.
+- **Reproducibility:** fixed sampler dimensions and consistent light-list ordering for reference-image comparisons.
 
-Example acceleration checks:
-
-```bash
-./build/gauchoRT Bunny --integrator whitted --no-accel
-./build/gauchoRT Bunny --integrator whitted --bvh midpoint
-./build/gauchoRT Bunny --integrator whitted --bvh sah
-```
-
-## HW3 — Cook distributed ray tracer
-
-HW3 retains Whitted and introduces distributed sampling for effects that HW2 estimated with one ray or a simplified approximation:
-
-- **Samplers:** independent PCG-based samples, stratified samples, and a scrambled Halton sequence.
-- **Warps:** concentric disk, cosine hemisphere, uniform sphere, uniform cone, triangle and Phong lobe, each with its PDF.
-- **Camera:** stochastic film samples for antialiasing and thin-lens depth of field.
-- **Area lighting:** mesh and sphere emitters, shadow-ray visibility and next-event estimation (NEE), including multiple light samples.
-- **Environment lighting:** importance sampling of the latitude–longitude environment map.
-- **Shading:** glossy reflection and Fresnel/coat treatment, clear and frosted transmission, and ambient occlusion.
-- **Determinism:** sample dimensions are drawn consistently so rendering results do not depend on worker thread count.
-
-### Verification
+## Verification
 
 ```bash
-# Six warp distributions (chi-square tests)
-python tools/warptest.py all
+# BSDF tests
+./build/gauchoRT --bsdftest | tee bsdf-test.txt
 
-# Exact area-light test and sampling study
-python tools/area_light_test.py --rt ./build/gauchoRT
-python tools/light_samples.py --rt ./build/gauchoRT
+# GGX visible-normal sampling test
+python tools/warptest.py ggx 0.25
 
-# Sampler convergence study
-python tools/convergence.py --rt ./build/gauchoRT
+# Required Kajiya renders and sampling variants
+./build/gauchoRT test
+./build/gauchoRT compare
+./build/gauchoRT VeachMIS --ISstrategy light
+./build/gauchoRT VeachMIS --ISstrategy bsdf
+./build/gauchoRT EnvLit --env-sampling uniform
+./build/gauchoRT hero --progress
 
 # Final reference comparison and completeness check
-python tools/compare.py \
-  renders/2_Cook reference_renders/2_Cook \
-  --require-all \
-  --exclude "4_ExtraCreditScenes/*" \
-  --exclude "1_TestScenes/Convergence_ref.png"
+python tools/compare.py --require-all \
+  renders/3_Kajiya reference_renders/3_Kajiya | tee comparison_final.txt
 ```
 
-**Recorded HW3 reference comparison:** **49 passed, 0 failed, 0 required files missing** in the final comparison. All seven Cook Hero Scenes passed their reference-image comparisons.
+**BSDF validation:** all 256 test rows passed (96 opaque, 90 smooth dielectric and 70 frosted glass).
 
-**Warp tests:** 6 of 6 PASS (`disk`, `cosine_hemisphere`, `uniform_sphere`, `uniform_cone`, `triangle`, `phong`).
+**GGX warp validation:** the development test at alpha = 0.25 passed with one million samples (chi-square 3282.7, 3160 degrees of freedom, p-value 0.0627, PDF error 8.5e-7).
 
-**Area-light statistical test:** all 4, 16, 64 and 256 spp configurations PASS, with RMSE 0.02006, 0.00999, 0.00503 and 0.00252 respectively. The near-twofold RMSE reduction for each fourfold sample increase agrees with Monte Carlo convergence.
-
-**Convergence-study fitted slopes:** independent −0.51, stratified −0.61 and Halton −0.67. The study generated `convergence.csv`, `convergence.png` and `SamplerGallery.png` in `renders/2_Cook/2_StudyScenes/`.
-
-The convergence analysis and additional images are discussed in [`WRITEUP_HW3.md`](WRITEUP_HW3.md).
-
-## Study images and movies
-
-The Cook study outputs include `FocusSweep` (eight individual frames plus a 4×2 montage), `LightSamples.png` and the sampler convergence figures. Create or update the FocusSweep montage with:
-
-```bash
-ffmpeg -y \
-  -i renders/2_Cook/2_StudyScenes/FocusSweep/FocusSweep_%03d.png \
-  -vf tile=4x2 \
-  renders/2_Cook/2_StudyScenes/FocusSweep.png
-```
-
-For the required `FrostedEarthMovie`, generate the MP4 from its rendered numbered frames using FFmpeg, with the frame rate specified by the scene or course instructions. Check that the video plays correctly; image comparison checks only that the MP4 exists.
+**Final HW4 reference comparison:** 20 passed, 0 failed, 0 with no reference, 0 required files missing. The thresholds are 0.002 for test and compare scenes and 0.010 for hero scenes. See `comparison_final.txt` for the complete results.
 
 ## Hero scenes
 
-The Cook hero tier includes `Candy`, `ChopperTitan`, `MagicalClock`, `BarcelonaPavilion`, `Crown`, `Chess` and `FishyCat`. These scenes are expensive at their supplied sample counts. Test a partial render in a separate path before committing to a full run:
+The Kajiya hero tier contains eight scenes. All eight required images passed the final reference comparison.
+
+| Hero scene | RMSE | Result |
+|---|---:|---|
+| BarbershopSunOnly | 0.00197 | PASS |
+| BarcelonaPavilionSunOnly | 0.00237 | PASS |
+| Classroom | 0.00381 | PASS |
+| Colonnato | 0.00266 | PASS |
+| HallBench | 0.00174 | PASS |
+| JunkShop | 0.00138 | PASS |
+| LoneMonk | 0.00649 | PASS |
+| SanMiguel | 0.00314 | PASS |
+
+## Write-up experiments
+
+The separate HW4 write-up documents BSDF validation, the Furnace test, MIS, environment sampling, Cook/Kajiya comparisons, path-tracing limitations and implementation challenges.
+
+To reproduce the high-sample MIS comparison image:
 
 ```bash
-./build/gauchoRT Candy --time-limit 60 --out renders/try/Candy
-python tools/compare.py --partial \
-  renders/try/Candy.png \
-  reference_renders/2_Cook/3_HeroScenes/Candy.png
-
-./build/gauchoRT hero --progress
+./build/gauchoRT VeachMIS --spp 4096 --out renders/try/veach_clean
 ```
 
-**Partial Candy validation:** An earlier partial render passed the reference comparison with an RMSE of 0.00116 (threshold 0.010). The subsequent full Candy render also passed, with an RMSE of 0.00113.
+Compare the three VeachMIS variants against this image. The recorded RMSE values are 0.01347 (MIS), 0.08197 (light sampling) and 0.10341 (BSDF sampling). These are noise comparisons against a high-sample render, not the required reference-image acceptance tests.
+
+The Cook/Kajiya comparison uses CornellBox, CornellBoxSpheres and EnvLit.
 
 ## Project layout
 
 ```text
-DistributedRayTracer/
+KajiyaPathTracer/
 ├── CMakeLists.txt
-├── README.md             
-├── WRITEUP_HW3.md             # HW3 report
-├── include/                   # Course/scene-facing interfaces (do not edit)
-├── src/                       # Whitted, Cook, samplers, warps, BVH, camera, lights
-├── scenes/                    # Provided HW2 and HW3 scenes
-├── tools/                     # Given tests, comparisons, and study scripts
+├── README.md
+├── WRITEUP_HW4.md           
+├── bsdf-test.txt
+├── comparison_final.txt
+├── include/                 # Course-facing interfaces
+├── src/                     # Integrators, BSDFs, samplers, camera, BVH, lights
+├── scenes/                  # HW2, HW3 and HW4 scenes
+├── tools/                   # Validation and comparison scripts
 ├── renders/
 │   ├── 1_Whitted/
-│   └── 2_Cook/
-├── reports/
-├── models/                    # Provided assets; omit from submission archive
-├── textures/                  # Provided assets; omit from submission archive
-└── reference_renders/         # Provided references; omit from submission archive
+│   ├── 2_Cook/
+│   ├── 3_Kajiya/
+│   └── try/                 # Diagnostic and write-up renders
+├── models/                  # Course assets
+└── textures/                # Course assets
 ```
 
-## Extra Credit
+## Extra credit
 
-None attempted.
+None claimed for HW4.
 
 ## AI-use statement
 
-ChatGPT was used to explain course concepts and assignment steps, discuss implementation approaches, diagnose compilation and rendering issues, interpret numerical test output, and assist with the organization and wording of documentation.
+ChatGPT was used to explain course concepts, discuss implementation approaches, assist with debugging and interpretation of numerical tests, suggest diagnostic commands and specific code changes, and help organize and draft documentation. ChatGPT Work was also used to investigate the JunkShop reference mismatch and recommend the emitter-order correction, which was applied manually and validated by rendering the scene again.

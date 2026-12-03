@@ -1,9 +1,74 @@
 #include "integrator.h"
 #include "bsdf.h"
+#include "lights.h"
+#include "warp.h"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
+
+namespace {
+float powerHeuristic(float pa, float pb)
+{
+    const double a2 = double(pa) * pa;
+    const double b2 = double(pb) * pb;
+    return a2 + b2 > 0.0 ? static_cast<float>(a2 / (a2 + b2)) : 0.0f;
+}
+
+bool hasSky(const World &world)
+{
+    return world.environment >= 0 || world.background != Vec3(0.0f);
+}
+
+float skyPdf(const World &world, const Vec3 &wi)
+{
+    return world.environment >= 0 && world.envSampling == "importance"
+        ? environmentPdf(world, wi) : uniformSpherePdf();
+}
+
+bool sampleSky(const World &world, Sample2 u, LightSample &ls)
+{
+    if (world.environment >= 0 && world.envSampling == "importance") {
+        if (!sampleEnvironment(world, u, ls.wi, ls.pdf)) return false;
+    } else {
+        ls.wi = sampleUniformSphere(u);
+        ls.pdf = uniformSpherePdf();
+    }
+    ls.delta = false;
+    ls.Le = environmentRadiance(world, ls.wi);
+    return true;
+}
+
+Vec3 sampleDirectLight(const World &world, int count, const Hit &hit, const Ray &ray, const Bsdf &bsdf,
+                       const Vec3 &N, const Vec3 &Ng, float uLight, Sample2 uPoint, bool useMIS)
+{
+    const Scene &scene = *world.scene;
+    const int index = std::min(count - 1, static_cast<int>(uLight * count));
+    const bool sky = index == static_cast<int>(scene.lights.size());
+    LightSample ls;
+    const bool sampled = sky ? sampleSky(world, uPoint, ls)
+                             : sampleLight(scene, scene.lights[index], hit.P, uPoint, ray.time, ray.depth, ls);
+    if (!sampled || !(ls.pdf > 0.0f)) return Vec3(0.0f);
+
+    const Vec3 f = bsdf.eval(-ray.d, ls.wi);
+    if (f == Vec3(0.0f)) return Vec3(0.0f);
+
+    const float offset = dot(Ng, ls.wi) > 0.0f ? kRayEpsilon : -kRayEpsilon;
+    Ray shadow(hit.P + Ng * offset, ls.wi, 0.0f, std::numeric_limits<float>::infinity(), -1);
+    shadow.time = ray.time;
+    if (!sky && scene.lights[index].type != LightType::Directional) {
+        const Vec3 toTarget = ls.target - shadow.o;
+        const float distance = length(toTarget);
+        if (distance <= kRayEpsilon) return Vec3(0.0f);
+        shadow.d = toTarget / distance;
+        shadow.tMax = distance - kRayEpsilon;
+    }
+    if (occluded(shadow, scene, -1)) return Vec3(0.0f);
+    const float weight = useMIS && !ls.delta
+        ? powerHeuristic(ls.pdf / count, bsdf.pdf(-ray.d, ls.wi)) : 1.0f;
+    return f * ls.Le * (count * std::fabs(dot(N, ls.wi)) / ls.pdf) * weight;
+}
+}
 
 Vec3 kajiyaRadiance(const World &world, const Ray &ray, int depth, Worker &worker)
 {
@@ -13,15 +78,24 @@ Vec3 kajiyaRadiance(const World &world, const Ray &ray, int depth, Worker &worke
     const Scene &scene = *world.scene;
     Sampler &sampler = *worker.sampler;
 
-    // Previous scattering event for MIS when direct light sampling is added.
-    [[maybe_unused]] bool delta = true;
-    [[maybe_unused]] float previousPdf = 0.0f;
+    const bool sky = hasSky(world);
+    const int count = static_cast<int>(scene.lights.size()) + (sky ? 1 : 0);
+    const bool sampleLights = world.isStrategy != "bsdf" && count > 0;
+    const bool useMIS = world.isStrategy == "mis";
+    bool delta = true;
+    float previousPdf = 0.0f;
     Vec3 previousPoint;
 
     for (;;) {
         Hit hit;
         if (!intersectScene(currentRay, scene, hit)) {
-            L += beta * environmentRadiance(world, currentRay.d);
+            if (sky) {
+                float weight = 1.0f;
+                if (sampleLights && !delta) {
+                    weight = useMIS ? powerHeuristic(previousPdf, skyPdf(world, currentRay.d) / count) : 0.0f;
+                }
+                L += beta * environmentRadiance(world, currentRay.d) * weight;
+            }
             break;
         }
 
@@ -32,16 +106,30 @@ Vec3 kajiyaRadiance(const World &world, const Ray &ray, int depth, Worker &worke
             ctx.params = dc.surface.data();
             dc.surface.fn(&ctx);
         }
-        if (!dc.emissive || hit.entering) {
-            L += beta * Vec3(ctx.m.emission);
+        const Vec3 emission(ctx.m.emission);
+        if (emission != Vec3(0.0f) && (!dc.emissive || hit.entering)) {
+            float weight = 1.0f;
+            if (sampleLights && !delta) {
+                const auto emitter = std::find_if(scene.lights.begin(), scene.lights.end(), [&](const Light &light) {
+                    return light.type == LightType::Emissive && light.drawCall == hit.drawCall;
+                });
+                if (emitter != scene.lights.end()) {
+                    weight = 0.0f;
+                    if (useMIS) {
+                        const float pL = lightPdf(*emitter, previousPoint, currentRay.d, hit) / count;
+                        weight = powerHeuristic(previousPdf, pL);
+                    }
+                }
+            }
+            L += beta * emission * weight;
         }
         if (depth >= world.maxDepth) {
             break;
         }
 
         // Reserve the direct-light dimensions even for BSDF-only paths.
-        [[maybe_unused]] const float uLight = sampler.next1D();
-        [[maybe_unused]] const Sample2 uLightPoint = sampler.next2D();
+        const float uLight = sampler.next1D();
+        const Sample2 uLightPoint = sampler.next2D();
         const float u1 = sampler.next1D();
         const Sample2 u2 = sampler.next2D();
         const float uRR = sampler.next1D();
@@ -49,6 +137,9 @@ Vec3 kajiyaRadiance(const World &world, const Ray &ray, int depth, Worker &worke
         const Vec3 N = normalize(Vec3(ctx.N));
         const Vec3 Ng(ctx.Ng);
         const Bsdf bsdf(ctx.m, N, Ng, Vec3(ctx.dPdu), hit.entering);
+        if (sampleLights && bsdf.hasNonDelta()) {
+            L += beta * sampleDirectLight(world, count, hit, currentRay, bsdf, N, Ng, uLight, uLightPoint, useMIS);
+        }
         BsdfSample bs;
         if (!bsdf.sample(-currentRay.d, u1, u2, bs)) {
             break;

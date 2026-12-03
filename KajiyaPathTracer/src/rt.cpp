@@ -43,6 +43,7 @@
 #include "transform.h"
 #include "warp.h"
 #include "bsdf.h"
+#include "tangents.h"
 
 #include <algorithm>
 #include <atomic>
@@ -386,8 +387,10 @@ void fillShadeContext(const Scene &scene, const Ray &ray, const Hit &hit, RtShad
         }
         if (mesh.hasColors())
             (mesh.Cs[i0] * w0 + mesh.Cs[i1] * w1 + mesh.Cs[i2] * w2).store(c.m.albedo);
-        dPdu = tri.dPdu;
-        dPdv = tri.dPdv;
+        const float *st = mesh.hasTexCoords() ? mesh.st.data() : nullptr;
+        triangleTangents(mesh.P[i0], mesh.P[i1], mesh.P[i2],
+                         st ? st + 2 * i0 : nullptr, st ? st + 2 * i1 : nullptr,
+                         st ? st + 2 * i2 : nullptr, dPdu, dPdv);
     }
     c.u = u;
     c.v = v;
@@ -1149,6 +1152,9 @@ void addEmitterLights()
 {
     const float kPi = 3.14159265358979323846f;
     Scene &scene = state.scene;
+
+    const size_t firstEmitter = scene.lights.size();
+
     for (size_t dci = 0; dci < scene.drawCalls.size(); ++dci) {
         const DrawCall &dc = scene.drawCalls[dci];
         if (!dc.emissive)
@@ -1245,6 +1251,14 @@ void addEmitterLights()
         else
             std::fprintf(stderr, "%s: emissive draw call %zu has no area, no light made for it\n", options.scene, dci);
     }
+
+    std::stable_partition(
+        scene.lights.begin() + firstEmitter,
+        scene.lights.end(),
+        [](const Light &light) {
+            return light.sphereEmitter;
+        }
+    );
 }
 
 /* What a ray that leaves the scene returns, at any depth (Whitted
@@ -1557,6 +1571,8 @@ RtVoid rtWorldEnd(void)
     world.environmentRotateY = state.environmentRotateY;
     world.maxDepth = options.maxDepth >= 0 ? options.maxDepth : state.maxDepth;
     world.lightSamples = std::max(1, options.lightSamples);
+    world.isStrategy = options.isStrategy;
+    world.envSampling = options.envSampling;
     world.aoDistance = state.aoDistance;
 
     /* The integrator --integrator names (cook by default at RT_HOMEWORK 3). */
@@ -1567,9 +1583,8 @@ RtVoid rtWorldEnd(void)
         std::exit(1);
     }
 
-    /* The environment light's distribution (step 11): once per image, only
-     * for cook and only when the scene has a map. */
-    if (radiance == cookRadiance && world.environment >= 0)
+    /* Build the environment map's sampling distribution once per image. */
+    if ((radiance == cookRadiance || radiance == kajiyaRadiance) && world.environment >= 0)
         buildEnvironmentDistribution(world.environment, world.environmentDist);
 
     /* What every worker's sampler is made for (Suggested Workflow, step 2):

@@ -159,7 +159,7 @@ static int findInterval(const double *cdf, int n, double xi, double &offset)
  * (s, t) and sin(theta) in double from atan2 (not acos, whose float input
  * rounds to +-1 near the poles), its texel's probability read from the
  * CDF intervals, mixed with the uniform 1/64, over 2 pi^2 sin(theta). */
-static float environmentPdf(const World &world, const Vec3 &direction)
+float environmentPdf(const World &world, const Vec3 &direction)
 {
     const EnvironmentDistribution &dist = world.environmentDist;
     const int w = dist.width, h = dist.height;
@@ -188,7 +188,7 @@ static float environmentPdf(const World &world, const Vec3 &direction)
  * the row from u.u and the column from u.v, the same two numbers in both
  * branches. The direction is computed in double and stored as floats, unit
  * by construction (not normalized again), then turned by +rotateY. */
-static bool sampleEnvironment(const World &world, Sample2 u, Vec3 &wi, float &pdf)
+bool sampleEnvironment(const World &world, Sample2 u, Vec3 &wi, float &pdf)
 {
     const EnvironmentDistribution &dist = world.environmentDist;
     const int w = dist.width, h = dist.height;

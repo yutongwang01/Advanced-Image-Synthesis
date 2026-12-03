@@ -26,6 +26,9 @@ bool sampleLight(
     LightSample &ls
 );
 
+// Conditional solid-angle density for a direction that hit this light.
+float lightPdf(const Light &light, const Vec3 &P, const Vec3 &wi, const Hit &hit);
+
 // The orthonormal frame (t, b, n) about the unit n (Warps handout,
 // Section 2), exactly as the reference builds it: the lights' cone and
 // disc, the glossy lobe and ambient occlusion all turn their directions
