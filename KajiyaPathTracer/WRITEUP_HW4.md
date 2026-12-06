@@ -4,7 +4,7 @@
 
 For HW4, we extended the HW3 Cook distributed ray tracer with a Kajiya path-tracing integrator. The new integrator traces multi-bounce paths, samples the BSDF at each scattering vertex, estimates direct illumination through next-event estimation (NEE), and combines light sampling and BSDF sampling using multiple importance sampling (MIS). The Whitted and Cook integrators remain available for comparison.
 
-I ran the provided BSDF validation tool:
+We ran the provided BSDF validation tool:
 
 ```bash
 ./build/gauchoRT --bsdftest | tee bsdf-test.txt
@@ -21,17 +21,19 @@ The complete numerical test table is included in [`bsdf-test.txt`](bsdf-test.txt
 
 The opaque tests check energy conservation and the agreement between the evaluated BSDF, its PDF, and sampled throughput. The smooth dielectric tests check reflection and transmission, including Fresnel probabilities and total internal reflection. 
 
-The GGX visible-normal sampling test was also run during development:
+The GGX visible-normal sampling tests were also performed as required in Step 4 of the HW4 Suggested Workflow.
 
 ```bash
 python tools/warptest.py ggx 0.25
+python tools/warptest.py ggx 0.04
 ```
 
 | Samples | Alpha | Chi-square | Degrees of freedom | p-value | PDF error | Result |
 |---:|---:|---:|---:|---:|---:|---|
 | 1,000,000 | 0.25 | 3282.7 | 3160 | 0.0627 | 8.5e-07 | PASS |
+| 1,000,000 | 0.04 | 1766.9 | 1714 | 0.183 | 7.1e-07 | PASS |
 
-The result supports consistency between the visible-normal distribution and its reported density.
+Both tests passed the chi-square goodness-of-fit and PDF consistency checks, supporting the correctness of GGX visible-normal sampling for both rough and smooth surfaces.
 
 ## 2. White Furnace Test
 
@@ -97,7 +99,7 @@ $$
 
 The two weights sum to one when both strategies can generate the same contribution. Delta events and other contributions available to only one strategy are handled separately.
 
-At the same sample count, MIS reduced RMSE by 83.57% relative to light sampling and 86.97% relative to BSDF sampling. The high-sample render is itself a finite-sample approximation, not an exact solution. The PASS/FAIL labels printed by `compare.py` for these three comparisons are not used here, because this experiment measures noise against a high-sample image rather than agreement with the course references. All three variants separately passed their required reference comparisons.
+At the same sample count, MIS reduced RMSE by 83.57% relative to light sampling and 86.97% relative to BSDF sampling. The high-sample render is itself a finite-sample approximation, not an exact solution.
 
 ## 4. Environment Map Importance Sampling
 
@@ -111,7 +113,7 @@ The environment map contains a small, bright sun that contributes a large fracti
 
 Importance sampling instead constructs a distribution over the environment map based on luminance and the latitude-dependent solid angle of each texel. A small uniform-UV component keeps the density nonzero across the map. The sampling density is converted from UV space to solid angle and used consistently for both direct environment samples and the MIS weighting of rays that escape the scene.
 
-The importance-sampled image is expected to show cleaner illumination and shadows than the uniform-sampled image at the same sample count. Both methods passed their own supplied reference comparisons, each with RMSE 0.00006. These reference errors measure implementation agreement, not the noise difference between the two strategies.
+The importance-sampled image is expected to show cleaner illumination and shadows than the uniform-sampled image at the same sample count. Both methods passed their own supplied reference comparisons, each with RMSE 0.00006.
 
 ## 5. Cook vs. Kajiya: Three Scene Comparisons
 
@@ -145,23 +147,23 @@ Both integrators support reflection and refraction. Kajiya can also follow a pat
 
 *Figure 7. Environment-lit scene rendered with the two integrators.*
 
-Both versions use environment importance sampling for direct illumination. Kajiya also treats the environment as a source of radiance at the end of indirect paths, allowing reflected light from the ground and nearby objects to contribute to subsequent scattering events. This comparison demonstrates the difference in the transport models rather than the difference between uniform and importance sampling, which was tested separately in Section 4.
+Both versions use environment importance sampling for direct illumination. Kajiya also treats the environment as a source of radiance at the end of indirect paths, allowing reflected light from the ground and nearby objects to contribute to subsequent scattering events.
 
-## 6. Limitations of Path Tracing
+## 6. Custom scene
 
-![Caustics rendered by my path tracer](renders/3_Kajiya/1_TestScenes/Caustics.png)
+We created a custom scene, `MirrorCaustics`, containing a small spherical area light, a perfect mirror, an opaque blocker, and a diffuse floor. The blocker prevents direct illumination from reaching part of the floor, while indirect illumination can reach the region through specular reflection.
 
-*Figure 8. My render of the supplied Caustics test scene, at 960 × 540 and 256 spp.*
+| 64 spp | 1024 spp |
+|---|---|
+| ![MirrorCaustics at 64 spp](renders/try/MirrorCaustics_64.png) | ![MirrorCaustics at 1024 spp](renders/try/MirrorCaustics_1024.png) |
 
-The path tracer has difficulty finding light that passes through a specular or refractive object before illuminating a diffuse surface. For example, consider the path from the camera to a diffuse floor, then through a glass object, and finally to a light source.
+*Figure. MirrorCaustics rendered using the Kajiya integrator with 64 and 1024 samples per pixel.*
 
-At the floor, next-event estimation samples a light and tests visibility with a straight shadow ray. This shadow ray does not refract through the glass, so it cannot estimate the refracted contribution. BSDF sampling can generate a direction that reaches the glass, follows refraction, and eventually hits a finite emitter, but the probability of this event is small when the emitter is small. An ideal point light has no finite emitting surface for a BSDF ray to intersect, so this type of caustic is not recovered by the implemented estimator.
+At 64 spp, most of the shadowed region remains dark, with only a few isolated bright pixels. Increasing the sample count to 1024 produces more visible bright samples, but the indirect illumination remains noisy and has not converged to a smooth result.
 
-The supplied Caustics scene contains both a small spherical emitter and a point light, so it illustrates the distinction between a slowly converging caustic and one that the estimator cannot find. The final image passed the course reference comparison with RMSE 0.00002; the missing point-light caustic is an expected limitation, not a reference mismatch.
+The difficulty arises from eye–diffuse–specular–light (EDSL) paths. Because these paths are rarely sampled, their contributions have high variance and appear as isolated bright pixels. Although the sample count increases by a factor of sixteen, the reflected illumination still converges slowly.
 
-Photon mapping and other specialized light-transport techniques can address these paths, but they are outside the required implementation and were not attempted for extra credit.
-
-**Submission note — to resolve before submission:** Figure 8 is an image produced by my renderer, but the scene is provided by the course. The Suggested Workflow asks for an image of one's own. If the main assignment requires an independently designed scene rather than a self-rendered supplied scene, this section must be supplemented or replaced with that custom scene and its actual render. No custom-scene result has been generated yet.
+This experiment illustrates a limitation of conventional unidirectional path tracing with MIS.
 
 ## 7. Implementation Challenges and Debugging
 

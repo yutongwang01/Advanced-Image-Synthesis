@@ -64,10 +64,6 @@ Useful options:
 | `--aov NAME`, `--trace X Y` | Generate debug output or trace a pixel |
 | `--bsdftest [N]` | Run BSDF validation (default: 400,000 samples per row) |
 
-## HW2 and HW3 — Existing renderer
-
-The earlier renderer provides sphere and triangle intersection, Whitted reflection and refraction, surface and cutout shaders, texture mapping, BVH acceleration, and multi-threaded rendering. The Cook integrator adds stochastic camera and thin-lens sampling, independent/stratified/scrambled Halton samplers, area lights, environment importance sampling, glossy reflection, transmission and ambient occlusion.
-
 ## HW4 — Kajiya path tracer
 
 - **BSDFs:** Lambertian diffuse, coated diffuse, GGX microfacet reflection, smooth mirror and dielectric scattering, and partially transmissive materials.
@@ -155,13 +151,12 @@ KajiyaPathTracer/
 │   ├── 2_Cook/
 │   ├── 3_Kajiya/
 │   └── try/                 # Diagnostic and write-up renders
-├── models/                  # Course assets
-└── textures/                # Course assets
+└── warptest/
 ```
 
 ## Extra credit
 
-None claimed for HW4.
+None attempted.
 
 ## AI-use statement
 

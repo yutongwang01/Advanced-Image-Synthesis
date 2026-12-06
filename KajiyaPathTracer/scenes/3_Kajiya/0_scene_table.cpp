@@ -29,6 +29,9 @@ void HallBench(void);
 void LoneMonk(void);
 void JunkShop(void);
 
+/* 4_CustomScenes/ */
+void MirrorCaustics(void);
+
 extern "C" const RtSceneEntry RT_SCENES_HW4[] = {
     /* 1_TestScenes/ */
     {"Furnace", Furnace, "test"},
@@ -45,5 +48,7 @@ extern "C" const RtSceneEntry RT_SCENES_HW4[] = {
     {"HallBench", HallBench, "hero"},
     {"LoneMonk", LoneMonk, "hero"},
     {"JunkShop", JunkShop, "hero"},
+    /* 4_CustomScenes/ */
+    {"MirrorCaustics", MirrorCaustics, "custom"},
     {NULL, NULL, NULL}
 };
