@@ -1,0 +1,81 @@
+== Agent327Pinned
+BVH_STATS Agent327Pinned sah nodes=12188167 leaves=6094084 maxDepth=37 avgPrimsPerLeaf=3.26
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_000_normal.pfm (768 x 322)
+TIME Agent327Pinned build=8.039 render=28.405 total=36.576 threads=10
+BVH_STATS Agent327Pinned sah nodes=12196879 leaves=6098440 maxDepth=37 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_001_normal.pfm (768 x 322)
+TIME Agent327Pinned build=7.693 render=30.592 total=38.417 threads=10
+BVH_STATS Agent327Pinned sah nodes=12193869 leaves=6096935 maxDepth=39 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_002_normal.pfm (768 x 322)
+TIME Agent327Pinned build=7.592 render=32.308 total=40.028 threads=10
+BVH_STATS Agent327Pinned sah nodes=12187285 leaves=6093643 maxDepth=39 avgPrimsPerLeaf=3.26
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_003_normal.pfm (768 x 322)
+TIME Agent327Pinned build=8.088 render=35.885 total=44.128 threads=10
+BVH_STATS Agent327Pinned sah nodes=12195009 leaves=6097505 maxDepth=38 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_004_normal.pfm (768 x 322)
+TIME Agent327Pinned build=8.009 render=40.598 total=48.784 threads=10
+BVH_STATS Agent327Pinned sah nodes=12190687 leaves=6095344 maxDepth=39 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_005_normal.pfm (768 x 322)
+TIME Agent327Pinned build=7.676 render=42.359 total=50.200 threads=10
+BVH_STATS Agent327Pinned sah nodes=12190255 leaves=6095128 maxDepth=38 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_006_normal.pfm (768 x 322)
+TIME Agent327Pinned build=7.993 render=43.506 total=51.681 threads=10
+BVH_STATS Agent327Pinned sah nodes=12189945 leaves=6094973 maxDepth=38 avgPrimsPerLeaf=3.25
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_007_normal.pfm (768 x 322)
+TIME Agent327Pinned build=7.683 render=44.263 total=52.118 threads=10
+BVH_STATS Agent327Pinned sah nodes=12186481 leaves=6093241 maxDepth=37 avgPrimsPerLeaf=3.26
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_008_normal.pfm (768 x 322)
+TIME Agent327Pinned build=8.259 render=46.503 total=54.961 threads=10
+BVH_STATS Agent327Pinned sah nodes=12184103 leaves=6092052 maxDepth=37 avgPrimsPerLeaf=3.26
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/Agent327PinnedMovie/Agent327PinnedMovie_009_normal.pfm (768 x 322)
+TIME Agent327Pinned build=8.061 render=48.362 total=56.620 threads=10

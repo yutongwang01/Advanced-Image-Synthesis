@@ -1,0 +1,81 @@
+== SpriteFrightSnail
+BVH_STATS SpriteFrightSnail sah nodes=13446209 leaves=6723105 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_000_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.346 render=16.037 total=24.529 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13446347 leaves=6723174 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_001_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.274 render=17.157 total=25.583 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13446965 leaves=6723483 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_002_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.158 render=18.042 total=26.346 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13447079 leaves=6723540 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_003_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.375 render=19.894 total=28.445 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13446987 leaves=6723494 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_004_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.601 render=21.578 total=30.379 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13447285 leaves=6723643 maxDepth=37 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_005_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.330 render=25.131 total=33.662 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13448141 leaves=6724071 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_006_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.554 render=26.450 total=35.195 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13448021 leaves=6724011 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_007_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.686 render=26.378 total=35.267 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13447393 leaves=6723697 maxDepth=37 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_008_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.516 render=26.200 total=34.900 threads=10
+BVH_STATS SpriteFrightSnail sah nodes=13448439 leaves=6724220 maxDepth=36 avgPrimsPerLeaf=3.07
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009_albedo.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009_albedo.pfm (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009_normal.png (768 x 322)
+wrote renders/3_Kajiya/5_AnimatedScenes/SpriteFrightSnailMovie/SpriteFrightSnailMovie_009_normal.pfm (768 x 322)
+TIME SpriteFrightSnail build=8.407 render=26.505 total=35.087 threads=10

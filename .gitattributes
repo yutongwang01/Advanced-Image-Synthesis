@@ -19,3 +19,15 @@ KajiyaPathTracer/models/crown/crown.mesh filter=lfs diff=lfs merge=lfs -text
 KajiyaPathTracer/models/sanmiguel/sanmiguel.mesh filter=lfs diff=lfs merge=lfs -text
 KajiyaPathTracer/models/magicalclock/magicalclock.mesh filter=lfs diff=lfs merge=lfs -text
 KajiyaPathTracer/models/choppertitan/choppertitan.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/films/**/*.bin filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/crown/crown.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/junkshop/junkshop.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/sanmiguel/sanmiguel.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/magicalclock/magicalclock.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/barbershop/barbershop.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/choppertitan/choppertitan.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/hallbench/hallbench.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/films/**/*.cmesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/fishycat/fishycat.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/lonemonk/lonemonk.mesh filter=lfs diff=lfs merge=lfs -text
+FinalProject/models/candy/candy.mesh filter=lfs diff=lfs merge=lfs -text
